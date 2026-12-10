@@ -393,7 +393,7 @@ def test_model_gets_a_context_window_that_fits_the_prompt(monkeypatch):
     for chars in (2048, 20000):
         renamer = InteractiveFileRenamer(context_length=chars)
         asyncio.run(renamer.suggest_name(ollama_client(), "x" * chars))
-    (short_prompt, short_window), (long_prompt, long_window) = seen
+    (_short_prompt, short_window), (long_prompt, long_window) = seen
     assert short_window == 4096  # the common server default: a loaded model is not reloaded for a smaller window
     assert long_window % 1024 == 0
     assert long_window >= long_prompt // CHARS_PER_TOKEN + 128 > len(PROMPT_TEMPLATE)
